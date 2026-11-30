@@ -10,6 +10,7 @@ import { HouseFill, LogoGithub } from '@gravity-ui/icons'
 import { Button, Description, Tooltip } from '@heroui/react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 
 import HotSearch from '@/components/HotSearch'
 import ThemeSwitcher from '@/components/ThemeSwitcher'
@@ -20,6 +21,11 @@ import pkg from '#/package.json'
 const HotSettings = dynamic(() => import('@/components/HotSettings'))
 
 export default function Header() {
+  const pathname = usePathname()
+  // 唯一 h1 归属：首页由品牌位承担，落地页（/hot/[platform]）与 404 有自己的内容 h1，
+  // 其余页面品牌位降级为 div，保证一页只有一个 h1（SEO 规范）
+  const BrandTag = pathname === '/' ? 'h1' : 'div'
+
   return (
     <div className="shrink-0 sticky top-0 z-20 backdrop-blur-sm p-4 container mx-auto grid grid-cols-2 sm:grid-cols-3 items-center">
       <div className="flex gap-2 items-center justify-self-start">
@@ -27,7 +33,7 @@ export default function Header() {
           <Image fill alt="Logo" src="/logo.svg" />
         </div>
         <div>
-          <h1 className="font-black text-base">{process.env.NEXT_PUBLIC_APP_NAME}</h1>
+          <BrandTag className="font-black text-base">{process.env.NEXT_PUBLIC_APP_NAME}</BrandTag>
           <Description className="mt-0.5 hidden sm:block">{process.env.NEXT_PUBLIC_APP_DESC}</Description>
         </div>
       </div>
