@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Maple Mono CN — 自托管字体（与主应用 public/fonts 同一文件），
+ * 子集：GB2312 常用汉字 + ASCII + CJK 标点；超出范围回落系统字体栈。
+ */
+@font-face {
+	font-family: "Maple Mono CN";
+	src: url("/fonts/maple-mono-cn-regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	unicode-range: U+0020-007E, U+00B1, U+00B7, U+00D7, U+00F7, U+2014,
+		U+2018-2019, U+201C-201D, U+2026, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+/* 字体栈走 @theme static，Tailwind 不会裁掉 */
+@theme static {
+	--font-sans: "Maple Mono CN", system-ui, Avenir, Helvetica, Arial, sans-serif;
+	--font-mono: "Maple Mono CN", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/*
+ * 落地页暗色单主题（拍板 2026-11-30）：html 写死 class="dark"，无主题切换器。
+ * 品牌色与主应用暗色 token 同源：朱橙 accent + 近黑暖底，只覆盖需要定制的
+ * 变量，其余沿用 @heroui/styles 暗色默认。
+ */
+.dark {
+	--accent: oklch(62.35% 0.2441 30.44);
+	--accent-foreground: oklch(99.11% 0 0);
+	--background: oklch(12% 0.0015 30.44);
+}
+
+/*
+ * 入场动画：blur → clear 逐块淡入（hero 区块内联 animation-delay 步进），
+ * 纯装饰；reduced-motion 全局兜底关停。
+ */
+@keyframes landing-reveal {
+	from {
+		opacity: 0;
+		filter: blur(10px);
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: none;
+	}
+}
+
+.landing-reveal {
+	animation: landing-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.landing-reveal {
+		animation: none;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

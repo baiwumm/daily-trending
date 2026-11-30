@@ -1,0 +1,9 @@
+{
+  "installCommand": "npx --yes pnpm@12.11.2 install --frozen-lockfile",
+  "buildCommand": "NODE_OPTIONS=--experimental-require-module npx --yes pnpm@12.11.2 run build",
+  "outputDirectory": "out",
+  "nodeVersion": "22.11.0",
+  "headers": [
+    { "source": "/_next/static/*", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}
