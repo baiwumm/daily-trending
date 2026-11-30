@@ -10,7 +10,7 @@ import { DEMO_URL, SITE_NAME } from '@/config/site'
 
 export default function NotFound() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
+    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-24 text-center">
       <div className="flex items-center gap-2.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img alt="" className="size-7" height={28} src="/logo.svg" width={28} />
@@ -18,12 +18,17 @@ export default function NotFound() {
           {SITE_NAME}
         </Typography>
       </div>
-      <Typography className="text-6xl tabular-nums" weight="semibold">
+      <Typography className="text-7xl tabular-nums" weight="semibold">
         404
       </Typography>
-      <Typography type="body-sm">页面不存在，或已随原在线服务迁移下线。</Typography>
-      <Typography className="max-w-md text-balance" color="muted" type="body-xs">
-        本项目现以源码与自部署为主：应用入口在社区托管的演示实例，也可 Fork 仓库一键自建完整应用。
+      {/* Typography 默认 align-start 会盖掉父级 text-center，逐个显式居中；
+          说明文案拆成两条独立行，避免自动换行拆词（如「社/区托管」） */}
+      <Typography className="text-center" type="body-sm">
+        页面不存在，或已随原在线服务迁移下线。
+      </Typography>
+      <Typography className="text-center" color="muted" type="body-xs">
+        <span className="block">本项目现以源码与自部署为主。</span>
+        <span className="block">演示实例由社区托管，也可 Fork 仓库一键自建完整应用。</span>
       </Typography>
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
         <ExternalButton href={DEMO_URL} size="lg" variant="primary">
