@@ -2,13 +2,14 @@ import type { HotListItem, IResponse } from '@/types'
 
 import { NextResponse } from 'next/server'
 
-import { API_CACHE_SECONDS, RESPONSE } from '@/config/response'
+import { RESPONSE } from '@/config/response'
 
 /**
- * 成功响应缓存头：CDN 边缘缓存窗口与服务端 fetch revalidate、客户端刷新冷却三层同源，
- * 均取自 API_CACHE_SECONDS，stale-while-revalidate 平滑刷新
+ * 成功响应缓存头：demo 分支固定缓存策略（与 env 解耦，托管侧 CDN 行为可预期）——
+ * s-maxage=600 边缘缓存 10 分钟，stale-while-revalidate=1800 过期后先回旧值再后台回源；
+ * 手动刷新 ?t= 因 URL 不同天然绕过 CDN 缓存键，不受影响
  */
-const CACHE_HEADERS = { 'Cache-Control': `public, s-maxage=${API_CACHE_SECONDS}, stale-while-revalidate=60` }
+const CACHE_HEADERS = { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=1800' }
 /** 失败响应不缓存，避免错误被长时间缓存 */
 const NO_STORE_HEADERS = { 'Cache-Control': 'no-store' }
 
