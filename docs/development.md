@@ -7,7 +7,10 @@
 ## 代码风格
 
 - **格式化**：Prettier 负责，以 `prettier/prettier`（warn）接入 ESLint；`.prettierrc` 锁定单引号、无分号、`endOfLine: auto`、printWidth 120（延续项目原有风格基线）。
-- **Lint 规则**（均为 warn）：`no-console`、未用变量（`_` 前缀豁免）。
+- **Lint 规则**：项目自定义规则均为 warn（`no-console`、未用变量 `_` 前缀豁免等）；`eslint-plugin-react-hooks` v7 的 React Compiler 规则（`purity` / `refs` / `set-state-in-effect` / `set-state-in-render` / `immutability` 等）为 **error**，不得用 `eslint-disable` 绕过：
+  - 不在渲染期写 ref 或改 state；需要跟随 prop / 外部 store 事件重置或捕获状态时，用 React 官方「渲染期按 prev 调整」模式（见 `HotSearch`、`HotCard` 的 `prevXxx` 写法），不要在 effect 内同步 `setState`
+  - effect 的同步执行期不要触发带同步 `setState` 的请求；自动请求统一经 `useRequest` 的 `scheduleAuto`（`setTimeout`）调度，事件路径才允许即时 loading 反馈
+  - `useMemo` / `useCallback` 依赖保持完整（`use-memo` / `preserve-manual-memoization`）；TanStack Virtual 触发的 `incompatible-library` warn 属已知基线，勿新增抑制注释
 - **import 顺序**（`import/order`，warn）：type → builtin → external → internal → parent/sibling/index，组间保留空行。
 - **JSX props 排序**（`react/jsx-sort-props`，warn）：保留字最先 → shorthand 其次 → 其余字母序 → 回调最后。
 - **JSX 自闭合**：`react/self-closing-comp` 强制自闭合。
@@ -50,7 +53,8 @@
 - **新私密变量走 `.env.local`**（`.env.*` 被 ignore），命名大写下划线；服务端专用变量不加 `NEXT_PUBLIC_` 前缀。禁止提交 `.env.local` 或任何私密密钥。
 - 缓存窗口变量：`NEXT_PUBLIC_HOT_CACHE_SECONDS` 覆盖**服务端**缓存窗口（60~3600 秒，代码默认 300，仓库 `.env` 已设 1800；越界收敛到边界值，非法值回退默认）。该窗口同时决定 CDN `s-maxage`、Next `revalidate` 与搜索索引过期口径，是上游请求量与边缘函数调用量的主要杠杆；客户端刷新冷却另由常量 `CLIENT_COOLDOWN_SECONDS`（固定 300 秒）控制，两者刻意解耦——放大服务端窗口不影响手动强刷拿最新数据。改动前须一并评估（定义见 [architecture.md](./architecture.md) 架构要点）。
 - **无数据库、无后端服务**；唯一外部依赖是各平台上游接口（反爬与抓取规范见 [add-hotlist.md](./add-hotlist.md)）。
-- `pnpm-workspace.yaml` 的 `overrides` 固定 `@adobe/react-spectrum@3.47.3`（HeroUI 依赖兼容，升级 HeroUI 时一并评估），保留在 `pnpm-workspace.yaml`（pnpm 10+ 不再读取 package.json 内嵌的 `pnpm` 字段）。
+- **overrides 统一写在 `pnpm-workspace.yaml`**（pnpm 11 不再读取 package.json 内嵌的 `pnpm` 字段）：`@adobe/react-spectrum@3.47.3` 为 HeroUI 依赖兼容固定项，升级 HeroUI 时一并评估；其余条目用于把 Dependabot 告警涉及的传递依赖钉到已修补版本（`minimatch@10.x` 等带主版本选择器，只命中对应大版本，不误伤共存旧链）。
+- **依赖更新**：Dependabot 每周一 09:00（Asia/Shanghai）提 PR——npm minor/patch 与 github-actions 各自分组，TypeScript major 暂忽略、留人工评估。合并前跑 `pnpm lint` + `pnpm typecheck` + `pnpm build`；Next/HeroUI/React 大版本仍按硬性规则先沟通。
 - 新增依赖需克制：能用原生 API / 现有能力实现的不引库；引入前说明理由。
 - `pnpm dev` / `pnpm build` 无需任何上游密钥；上游接口不可达只影响榜单数据，不阻塞构建。
 

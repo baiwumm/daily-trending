@@ -18,7 +18,7 @@
 | 统计 | 百度统计 + Google Analytics + Clarity（`src/components/Analytics`） |
 | 工程 | pnpm、ESLint（flat config）+ Prettier、release-it 发版（GitHub Actions 一键发版，见 [release.md](./release.md)） |
 
-无测试框架；`pnpm build` 内含类型检查；发版 workflow 内置 lint + build 门禁，但无 PR 级 CI——提交前仍需自查 `pnpm lint` + `pnpm build`。
+无测试框架；`pnpm build` 内含类型检查。CI（`.github/workflows/ci.yml`）在 push main 与所有 PR 上跑 `pnpm lint` + `pnpm typecheck` + `pnpm build`；`typecheck` 必须先 `next typegen`（`PageProps` 等全局类型来自 `.next/types` 生成物，裸跑 `tsc` 会报错）。发版 workflow 仍以 lint + build 预检。
 
 ## 目录结构
 
@@ -46,8 +46,9 @@ src/
 ├── store/useAppStore.ts    # zustand 全局状态（更新时间/心跳/显隐/排序/常看收藏/趋势快照，persist）
 ├── styles/fonts.css        # Maple Mono CN 自托管 @font-face（字体文件在 public/fonts/）
 └── types/index.ts          # HotListConfig / HotListItem / IResponse 共享类型
-.agents/skills/             # Agent Skills（见根 AGENTS.md「AI Agent 代码生成规范」）
-.github/workflows/          # CI：lint/tsc/build 门禁（push main + PR）+ Release 一键发版（手动触发）+ 上游健康巡检（定时）
+.agents/                    # skills/（项目 Skill）+ product-marketing.md（SEO / 关键词共享语境）
+.github/workflows/          # CI：lint/typecheck/build 门禁（push main + PR）+ Release 一键发版（手动触发）+ 上游健康巡检（定时）
+.github/dependabot.yml      # 依赖更新：npm + github-actions 每周分组 PR
 .heroui-docs/               # HeroUI 本地文档（工具生成，gitignore）
 docs/                       # 项目文档分册（本目录）
 scripts/                    # Node 工具脚本（release-it 钩子、健康巡检等）
@@ -70,6 +71,6 @@ scripts/                    # Node 工具脚本（release-it 钩子、健康巡�
 - **响应契约**：HTTP 层恒为 200，业务结果以 body 的 `code` 区分；`IResponse { code, msg, data?, timestamp }` 固定，成功 `code=200`（可缓存），失败 `code=500` 且 `no-store`（避免错误被缓存）。前端依赖 `timestamp` 显示更新时间，勿改语义。
 - **客户端状态**：`useAppStore`（zustand persist）。改持久化结构必须递增 `version` 并补 `migrate`；`now/tick` 心跳是派生基准，不持久化。相对时间与刷新冷却共用同一时钟保证自洽。
 - **动画约束**：首页卡片网格的 FLIP 重排动画由**子级** `motion.div` 的 `layout` 承担；父级 grid 容器只承载 variants，**不要开启 `layout`**——父级变换补偿会在网格重排时叠加错位（见 `page.tsx` 注释）。
-- **SEO**：`layout.tsx` metadata（title/description/keywords/canonical/openGraph）构建期内联，description 与 Header 副标题/og 图短口号（`NEXT_PUBLIC_APP_DESC`）解耦；结构化数据经 `src/components/JsonLd.tsx` 静态注入（`JSON.stringify` 序列化）——站点级 WebSite+Organization 在 layout、平台清单 ItemList 在首页、落地页为 WebPage+BreadcrumbList+ItemList+FAQPage 的 `@graph`；`/hot/[platform]` 47 个平台落地页构建期全静态（`force-static` + `dynamicParams=false`，内容来自 `src/content/platforms.ts`，零请求期数据，CTA 跳首页 `/#card-<value>` 锚点）；sitemap 含 48 条 URL、lastmod 取手工内容常量；robots allow-all；`public/llms.txt` 为 AI 可发现层。
+- **SEO**：`layout.tsx` metadata（title/description/keywords/canonical/openGraph）构建期内联，description 与 Header 副标题/og 图短口号（`NEXT_PUBLIC_APP_DESC`）解耦；全站唯一 h1：首页由 Header 品牌位承担，`/hot/[platform]` 由页面内容 h1 承担（Header 品牌位在非首页降级为 `div`）；结构化数据经 `src/components/JsonLd.tsx` 静态注入（`JSON.stringify` 序列化）——站点级 WebSite+Organization 在 layout、平台清单 ItemList 在首页、落地页为 WebPage+BreadcrumbList+ItemList+FAQPage 的 `@graph`；`/hot/[platform]` 47 个平台落地页构建期全静态（`force-static` + `dynamicParams=false`，内容来自 `src/content/platforms.ts`，零请求期数据，CTA 跳首页 `/#card-<value>` 锚点）；sitemap 含 48 条 URL、lastmod 取手工内容常量；robots 允许内容页抓取但 `Disallow: /api/`（合规爬虫在边缘函数执行前被拦截，保护 Edge Functions 配额；不影响搜索结果与 AI 发现层）；`public/llms.txt` 为 AI 可发现层。
 - **SSR hydration**：`src/app/page.tsx` 用 `mounted` 状态先渲染骨架再挂载内容，规避 SSR hydration 不匹配；客户端含随机性 / 读 localStorage 的 UI 需沿用此模式。
 - **图片**：`next.config.ts` 中 `images.unoptimized: true`（禁用 Next 图片优化），外链封面图直接原图输出。

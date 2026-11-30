@@ -1,14 +1,16 @@
 # 新增榜单指南
 
-> **何时读**：新增或修改榜单数据源（平台）时。两步接入、上游抓取与反爬规范、错误处理、健康巡检都在这里。
+> **何时读**：新增或修改榜单数据源（平台）时。三步接入、上游抓取与反爬规范、错误处理、健康巡检都在这里。
 
 ---
 
-## 两步接入
+## 三步接入
 
 **第一步：注册榜单配置** —— 在 `src/config/hot-list.tsx` 的 `hotItemsConfig` 对应分类的 `children` 里加一行（`value` / `label` / `tip`，可选 `prefix` / `suffix`，见 `HotListConfig` 类型）。`value` 即 API 路由目录名，**两处必须一致**（开发期仅有配置内重复 value 断言；与路由目录名的一致性无自动校验，新增后本地请求一次 `/api/<value>` 确认）。平台不属于任何现有分类时，在 `hotItemsConfig` 数组中新增分类对象（`category` + `children`）——分类顺序即展示顺序。
 
 **第二步：实现 API 路由** —— 新建 `src/app/api/<value>/route.ts`，用 `fetchJson` / `fetchText` 抓取上游，把结果映射为 `HotListItem[]` 后经 `successResponse()` 返回。
+
+**第三步：补落地页内容** —— 在 `src/content/platforms.ts` 为该平台补 `intro` 与 `faqs`（`Record<HotValue, ...>` 编译期强制全覆盖，漏写直接构建失败）。`/hot/[platform]` 落地页与 sitemap URL 由 HOT_ITEMS 构建期自动派生；`public/llms.txt` 是静态文件，新增平台时需手工补一条链接。派生机制见 [architecture.md](./architecture.md) 的 SEO 要点。
 
 `HotListItem` 字段（`src/types/index.ts`）：
 

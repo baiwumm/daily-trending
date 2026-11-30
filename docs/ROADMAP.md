@@ -1,10 +1,14 @@
 # 产品路线图（ROADMAP）
 
 > **维护约定**：完成一项就把条目标 ✅ 并注明日期（同步刷新本行「最后更新」）；新想法追加到对应分级；动手前先读根目录 `AGENTS.md`。
-> 最后更新：2026-10-16
+> 最后更新：2026-11-30
 
 ## 最近完成
 
+- ✅ CI 门禁与依赖管理：push main / PR 跑 lint + typecheck + build；Dependabot 每周分组更新 npm 与 GitHub Actions（2026-11-30）
+- ✅ 依赖安全：6 条 Dependabot 告警经 pnpm overrides 升级传递依赖清零（2026-11-30）
+- ✅ 社区健康度：issue / PR / discussion 模板、CONTRIBUTING、SECURITY、CODE_OF_CONDUCT（2026-11-30）
+- ✅ SEO 四阶段：站点元数据与 JSON-LD、47 个平台静态落地页、llms.txt、Search Console / Bing 验证、robots 禁止爬虫抓取 /api/（2026-11-25）
 - ✅ README 更新：特性列表补齐（分类分节 / 两级排序 / 趋势 / Ctrl+K 搜索）+「开放 API」章节（端点清单以 hotItemsConfig 为准 + 响应结构 + Vercel Checkpoint 警示）（2026-10-08）
 - ✅ 新平台接入：新增华尔街见闻 / 金十数据（新增「财经」分类）/ QQ 音乐 / AcFun / 少数派等；当时 V2EX / Steam 本机网络不可达暂缓，TapTap 需逆向 GraphQL 暂缓（2026-10-08）
 - ✅ Steam 接入：「游戏」分类上线（2026-10-09）
@@ -31,7 +35,6 @@
 
 ## 已知技术债
 
-- **CI 只有发版门禁**：PR / push 无 lint/build 检查（单人开发可接受，协作前需补）
 - 多套统计并存（百度 / GA / Clarity），可评估收敛
 - README 徽章由发版钩子同步 Next 版本，但 HeroUI 徽章仍是手写「3+」
 

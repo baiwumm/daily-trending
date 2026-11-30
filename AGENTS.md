@@ -54,6 +54,7 @@ node "<ai-commit-trailer skill 目录>/scripts/normalize.mjs" check --message .g
 | 新增榜单 / 上游抓取与反爬 / 健康巡检 | `docs/add-hotlist.md` |
 | 发版流程 / tag 规则 / README 徽章同步 | `docs/release.md` |
 | 路线图 / 维护约定 | `docs/ROADMAP.md` |
+| SEO / 产品营销语境 / 关键词 | `.agents/product-marketing.md` |
 | 部署 / 开放 API 契约 | `README.md` |
 
 ## AI Agent 代码生成规范
@@ -76,7 +77,7 @@ node "<ai-commit-trailer skill 目录>/scripts/normalize.mjs" check --message .g
 2. 上游请求一律走 `src/lib/request.ts` 的 `fetchJson` / `fetchText`（UA、15s 超时、revalidate 已统一处理）。
 3. `hotItemsConfig` 的 value 即路由路径：新增/改名时 `src/app/api/<value>/` 两处同步，改完本地请求一次验证。
 4. 基础库固定：UI=HeroUI、状态=zustand、请求=原生 fetch + 自研 `useRequest`；换栈只在当次对话中经用户明确要求。
-5. ESLint/Prettier 基线（`eslint.config.mjs` / `.prettierrc`）保持现状；新代码用 `pnpm lint:fix` 适配。
+5. ESLint/Prettier 基线（`eslint.config.mjs` / `.prettierrc`）保持现状；新代码用 `pnpm lint:fix` 适配。`eslint-plugin-react-hooks` v7 编译器规则（渲染纯度 / effect 内同步 setState / refs 访问等）为 error，不要用 `eslint-disable` 绕过，写法见 `docs/development.md`。
 6. `.heroui-docs/` 是工具生成目录，只读；AGENTS.md 保持纯手写。
 7. 私密变量只进 `.env.local`（已 gitignore），`.env` 仅公开变量；任何情况下不提交密钥。
 8. Next/HeroUI/React 大版本升级先沟通，独立 `chore:` 提交并做回归验证。

@@ -11,7 +11,7 @@
 1. 触发（二选一）：
    - 方式 A：Actions 页面 → Release → Run workflow，选 patch / minor / major，或直接填自定义版本号；
    - 方式 B：命令行 `gh workflow run release.yml -f bump=minor`（自定义版本号用 `-f version=v<版本号>`，填写后覆盖 bump）。
-2. CI 先跑 `pnpm lint` + `pnpm build` 预检，**任一失败即中止、不产生任何提交**。
+2. 发版 workflow 先跑 `pnpm lint` + `pnpm build` 预检，**任一失败即中止、不产生任何提交**（日常 PR 门禁由 `ci.yml` 执行 lint + typecheck + build）。
 3. 通过后由 release-it 一次性完成：版本号 → CHANGELOG.md → `chore: Release v${version}` 提交 → tag → GitHub Release（提交作者为 github-actions[bot]）。
 4. 发版提交推上 main 后 EdgeOne Makers 自动部署生产；本地 `git pull --ff-only` 同步 Release 提交。
 
