@@ -16,10 +16,10 @@
 | 开发 / 构建 / 运行 | `pnpm dev`（localhost:3000）/ `pnpm build`（`.env` 已提交）/ `pnpm start` |
 | Lint 单文件 | `pnpm eslint src/path/to/file.ts` |
 | Lint 全量 / 自动修复 | `pnpm lint` / `pnpm lint:fix` |
-| 类型检查（无独立 typecheck 脚本） | `npx tsc --noEmit` |
+| 类型检查 | `pnpm typecheck`（= `next typegen && tsc --noEmit`，先 typegen 是因为 `PageProps` 等全局类型来自 `.next/types` 生成物） |
 | 本地发版（备用，需本地 `GITHUB_TOKEN`） | `pnpm release` |
 
-无测试框架；CI 在 push main 与所有 PR 上跑 `pnpm lint` + `npx tsc --noEmit` + `pnpm build`（`.github/workflows/ci.yml`）——提交前仍须本地自查同一组命令（build 内含类型检查，详见 `docs/architecture.md`）。
+无测试框架；CI 在 push main 与所有 PR 上跑 `pnpm lint` + `pnpm typecheck` + `pnpm build`（`.github/workflows/ci.yml`）——提交前仍须本地自查同一组命令（build 内含类型检查，详见 `docs/architecture.md`）。
 
 ### 提交信息
 

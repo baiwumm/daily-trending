@@ -18,6 +18,7 @@
     "start": "next start",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
+    "typecheck": "next typegen && tsc --noEmit",
     "release": "release-it"
   },
   "dependencies": {

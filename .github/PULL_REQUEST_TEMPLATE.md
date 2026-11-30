@@ -25,7 +25,7 @@ Closes #
 <!-- 填实际跑过的命令与结果；未跑的项写明原因 -->
 
 - 本地 `pnpm lint`：
-- 本地 `npx tsc --noEmit`：
+- 本地 `pnpm typecheck`：
 - 本地 `pnpm build`：
 
 ## 截图 / 录屏

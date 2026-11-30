@@ -20,7 +20,7 @@ pnpm dev      # http://localhost:3000
 
 ```bash
 pnpm lint          # eslint
-npx tsc --noEmit   # 类型检查
+pnpm typecheck     # next typegen && tsc --noEmit
 pnpm build         # 生产构建（内含类型检查）
 ```
 

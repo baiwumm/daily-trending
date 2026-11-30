@@ -36,8 +36,10 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # typecheck 先跑 next typegen：PageProps 等全局类型来自 .next/types 生成物，
+      # 裸跑 tsc 会报 Cannot find name（首跑 CI 已踩过）
       - name: Typecheck
-        run: npx tsc --noEmit
+        run: pnpm typecheck
 
       - name: Build
         run: pnpm build
