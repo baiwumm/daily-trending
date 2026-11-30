@@ -26,8 +26,18 @@
 
 ## 提交规范
 
-- Conventional Commits + 中文描述（`feat:` / `fix:` / `perf:` / `chore:` / `refactor:` / `style:` / `docs:`），参考 `git log`。
+- Conventional Commits + 中文描述（`feat:` / `fix:` / `perf:` / `chore:` / `refactor:` / `style:` / `docs:` / `ci:`），参考 `git log`。
 - 主干开发，分支 `main`；发版流程见 [release.md](./release.md)。
+- 会话中有 AI 参与时，正文后空一行追加连续 trailer 块，写法以 `ai-commit-trailer` skill 为唯一规范（要点见 `AGENTS.md`「AI 参与的提交」，提交前须通过该 skill 的 `check`）：
+
+  ```text
+  Co-authored-by: ZCode <noreply@zcode.ai>
+  Assisted-by: ZCode:GLM-5.3-Flash
+  ```
+
+  - `Co-authored-by` 是 GitHub 唯一解析的 AI 署名 trailer（驱动多作者展示、贡献者列表与贡献计数），只写产品名 + registry 邮箱，模型名不得写进姓名
+  - `Assisted-by` 仅作披露（GitHub 不解析），格式为 `host:model`
+  - 身份按实际运行本次会话的产品匹配该 skill 的 `references/agents.json`；纯人工改动不加任何 AI trailer
 
 ## UI 规范
 

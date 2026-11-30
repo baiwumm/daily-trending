@@ -21,6 +21,30 @@
 
 无测试框架，且 PR / push 无 CI 门禁——提交前必须自查 `pnpm lint` + `pnpm build`（build 内含类型检查，详见 `docs/architecture.md`）。
 
+### 提交信息
+
+Conventional Commits + 中文描述（类型清单见 `docs/development.md`）。
+
+### AI 参与的提交
+
+会话中有 AI 参与时，正文后空一行追加连续的 trailer 块。写法以 `ai-commit-trailer` skill 为唯一规范，本文只记要点：
+
+- `Co-authored-by` 只写产品名 + registry 邮箱，模型名不得写进姓名（GitHub 会把括号里的模型当成字面显示名）
+- `Assisted-by` 仅作披露（GitHub 不解析），格式为 `host:model`
+- 身份按**实际运行本次会话的产品**匹配该 skill 的 `references/agents.json`，不得照抄其它产品
+- 纯人工改动不加任何 AI trailer
+
+```text
+Co-authored-by: ZCode <noreply@zcode.ai>
+Assisted-by: ZCode:GLM-5.3-Flash
+```
+
+提交前用该 skill 自检，exit 0 才算通过（`fix --write` 可自动归位 trailer）：
+
+```bash
+node "<ai-commit-trailer skill 目录>/scripts/normalize.mjs" check --message .git/COMMIT_TRAILER_MSG
+```
+
 ## 文档索引
 
 | 需求 | 文件 |
