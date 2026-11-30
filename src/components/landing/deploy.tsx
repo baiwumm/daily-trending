@@ -28,7 +28,7 @@ const STEPS = [
 
 export function Deploy() {
   return (
-    <section className="border-t border-default/50">
+    <section id="self-host" className="scroll-mt-14 border-t border-default/50">
       <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20">
         <SectionHeader
           eyebrow="Self-host"

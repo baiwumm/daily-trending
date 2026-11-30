@@ -2,6 +2,7 @@ import { Deploy } from '@/components/landing/deploy'
 import { FeatureGrid } from '@/components/landing/feature-grid'
 import { Hero } from '@/components/landing/hero'
 import { NavBar } from '@/components/landing/nav-bar'
+import { NoticeBar } from '@/components/landing/notice-bar'
 import { PlatformGrid } from '@/components/landing/platform-grid'
 import { Screenshots } from '@/components/landing/screenshots'
 import { SiteFooter } from '@/components/landing/site-footer'
@@ -37,6 +38,7 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col">
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} type="application/ld+json" />
       <NavBar />
+      <NoticeBar />
       <main className="flex-1">
         <Hero />
         <FeatureGrid />
