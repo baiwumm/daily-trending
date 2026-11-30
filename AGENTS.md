@@ -19,7 +19,7 @@
 | 类型检查（无独立 typecheck 脚本） | `npx tsc --noEmit` |
 | 本地发版（备用，需本地 `GITHUB_TOKEN`） | `pnpm release` |
 
-无测试框架，且 PR / push 无 CI 门禁——提交前必须自查 `pnpm lint` + `pnpm build`（build 内含类型检查，详见 `docs/architecture.md`）。
+无测试框架；CI 在 push main 与所有 PR 上跑 `pnpm lint` + `npx tsc --noEmit` + `pnpm build`（`.github/workflows/ci.yml`）——提交前仍须本地自查同一组命令（build 内含类型检查，详见 `docs/architecture.md`）。
 
 ### 提交信息
 
