@@ -1,0 +1,55 @@
+title: "[Q&A] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提问。请先搜索现有 discussion 与 [docs](https://github.com/baiwumm/daily-trending/tree/main/docs)。
+
+        **请勿粘贴私密凭据** —— `.env.local` 内容、token、登录 Cookie。日志与截图请先脱敏。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: package.json 里的版本号，或出问题的提交 SHA。
+      placeholder: v3.11.0
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: 你运行在哪
+      options:
+        - 官方落地页（hot.baiwumm.com）
+        - 在线体验（daily-trending.traesite.cn）
+        - 自部署（Vercel / EdgeOne Pages / 自托管）
+        - 本地开发（pnpm dev）
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 你想做什么
+      description: 期望结果、实际结果，以及原始报错。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤（如适用）
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志或截图
+      description: 只贴关键行。先删掉密钥、绝对路径与账号信息。
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 发布前确认
+      options:
+        - label: 我已搜索过现有 discussion 与 docs。
+          required: true
+        - label: 我已移除全部私密凭据（.env.local 内容、token、Cookie）。
+          required: true

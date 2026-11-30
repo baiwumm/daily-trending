@@ -1,0 +1,15 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: 💬 使用与自部署提问 / Ask a question
+    url: https://github.com/baiwumm/daily-trending/discussions/categories/q-a
+    about: 环境变量、部署失败、自托管问题请先到 Discussions 的 Q&A。
+  - name: 💡 想法与建议 / Share an idea
+    url: https://github.com/baiwumm/daily-trending/discussions/categories/ideas
+    about: 还在讨论阶段的想法放 Ideas；已成型的诉求再开 issue。
+  - name: 📚 文档 / Documentation
+    url: https://github.com/baiwumm/daily-trending/tree/main/docs
+    about: 架构、代码规范、新增榜单指南、发版流程与路线图。
+  - name: 🔒 私密报告安全问题 / Report a security issue
+    url: https://github.com/baiwumm/daily-trending/security/advisories/new
+    about: 请勿在公开 issue 中披露漏洞细节。
