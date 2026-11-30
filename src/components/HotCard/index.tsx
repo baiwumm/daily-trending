@@ -120,7 +120,23 @@ function HotCard({ value, label, tip, prefix, suffix }: HotListConfig) {
   // 「没数据 → 不滚动 → 永远没数据」的死锁。
   const searchJump = useAppStore((state) => state.searchJump)
   const setSearchJump = useAppStore((state) => state.setSearchJump)
-  const [highlightIndex, setHighlightIndex] = useState<number | null>(null)
+  // 搜索跳转事件的本地捕获：searchJump 是外部（store）事件流，用「渲染期按 prev 调整」
+  // 官方模式记录属于本卡的一次跳转，避免 effect 内同步 setState 的级联渲染
+  // （react-hooks/set-state-in-effect）；store 侧消费（置空）仍走 effect——
+  // setSearchJump 是 zustand action 而非 React setState，不受该规则约束
+  const [activeJump, setActiveJump] = useState<{ index: number | null } | null>(null)
+  const [prevJump, setPrevJump] = useState(searchJump)
+
+  if (searchJump !== prevJump) {
+    setPrevJump(searchJump)
+    if (searchJump?.value === value) {
+      setActiveJump({ index: searchJump.index >= 0 ? searchJump.index : null })
+    }
+  }
+
+  // 高亮目标 = 已捕获的跳转 ∧ 数据已就绪：与「数据到达后才高亮」的原时机一致，
+  // 保留窗口由下方定时器控制
+  const highlightIndex: number | null = data?.length && activeJump ? activeJump.index : null
 
   useEffect(() => {
     if (searchJump?.value !== value || !ref.current) return
@@ -132,10 +148,10 @@ function HotCard({ value, label, tip, prefix, suffix }: HotListConfig) {
     smoothScrollTo(targetTop)
   }, [searchJump, value])
 
+  // 跳转消费后置空 store，避免同一事件被重复处理（token 保证每次跳转都是新对象）
   useEffect(() => {
     if (searchJump?.value !== value || !data?.length) return
 
-    setHighlightIndex(searchJump.index >= 0 ? searchJump.index : null)
     setSearchJump(null)
   }, [searchJump, data, value, setSearchJump])
 
@@ -143,7 +159,7 @@ function HotCard({ value, label, tip, prefix, suffix }: HotListConfig) {
   useEffect(() => {
     if (highlightIndex === null) return
 
-    const timer = setTimeout(() => setHighlightIndex(null), 3200)
+    const timer = setTimeout(() => setActiveJump(null), 3200)
 
     return () => clearTimeout(timer)
   }, [highlightIndex])

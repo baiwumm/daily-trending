@@ -159,13 +159,18 @@ function HotSearch() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [overlayState])
 
-  // 关闭面板时重置输入，下次打开回到初始态
-  useEffect(() => {
+  // 关闭面板时重置输入，下次打开回到初始态：渲染期按 prev 调整（「状态随 prop 变化」
+  // 官方模式，https://react.dev/learn/you-might-not-need-an-effect），避免 effect 内
+  // 同步 setState 触发级联渲染（react-hooks/set-state-in-effect）
+  const [wasOpen, setWasOpen] = useState(overlayState.isOpen)
+
+  if (wasOpen !== overlayState.isOpen) {
+    setWasOpen(overlayState.isOpen)
     if (!overlayState.isOpen) {
       setQuery('')
       setActiveIndex(0)
     }
-  }, [overlayState.isOpen])
+  }
 
   // 命令面板打开即聚焦输入框（用受控聚焦替代 autoFocus，规避 jsx-a11y/no-autofocus）
   useEffect(() => {
